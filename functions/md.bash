@@ -2,7 +2,7 @@
 
 # Run as a function to make sure functions/_*.bash are loaded first
 _setup_md() {
-  if exists glow || exists gh; then
+  if exists mdd || exists glow || exists gh; then
     function md {
       local mode="tui"
 
@@ -28,6 +28,8 @@ _setup_md() {
           return 1
         fi
         gh markdown-preview "$file"
+      elif exists mdd; then
+        mdd "$file"
       else
         if ! exists glow; then
           echo "md: glow is not installed" >&2
